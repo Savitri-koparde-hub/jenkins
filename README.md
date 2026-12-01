@@ -1,23 +1,17 @@
 # Java Student Management System
 
-A beginner-friendly console application built with Core Java.
-
-## Features
-- Add, list, search and delete students
-- Unique positive student IDs
-- Basic input validation
+A console application for adding, listing, searching and deleting students.
 
 ## Requirements
-Java Development Kit (JDK) 8 or later.
+Java JDK 21, Apache Maven and Git.
 
-## Run locally
+## Build and test
 ```bash
-javac Student.java Main.java
-java Main
+mvn clean package
+java -cp target/jenkins-maven-demo-1.0.jar Main
 ```
 
-## Concepts demonstrated
-Classes, objects, encapsulation, ArrayList, loops, exception handling and console input.
+The included JUnit tests check student identifiers and display formatting. Student records are stored in memory only.
 
-## Limitation
-Student records are stored in memory and disappear when the application exits. Use sample data only.
+## Jenkins
+Create a Pipeline job using Pipeline script from SCM, Git, this repository, branch */main, and script path Jenkinsfile. Run a manual build first. The pipeline checks out, verifies tools, compiles, tests and archives the JAR.
