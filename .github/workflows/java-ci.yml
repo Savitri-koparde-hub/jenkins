@@ -1,0 +1,41 @@
+
+name: Java Maven CI Pipeline
+
+# Trigger the workflow
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout source code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Java
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Step 3: Build application
+      - name: Build
+        run: mvn clean compile
+
+      # Step 4: Run unit tests
+      - name: Test
+        run: mvn test
+
+      # Step 5: Package application
+      - name: Package
+        run: mvn package -DskipTests
+
